@@ -11,6 +11,10 @@ const box = 20;
 let snake = [{ x: 200, y: 200 }]; // Position initiale
 let direction = "RIGHT";
 let food = generateFood();
+let score = 0; // Ajout du score
+
+// Élément pour afficher le score
+const scoreElement = document.getElementById("score");
 
 // Générer la nourriture aléatoirement
 function generateFood() {
@@ -41,6 +45,8 @@ function update() {
     // Vérifier si le serpent mange la nourriture
     if (head.x === food.x && head.y === food.y) {
         food = generateFood(); // Générer une nouvelle nourriture
+        score += 10; // Augmenter le score de 10 points
+        updateScoreDisplay(); // Mettre à jour l'affichage du score
     } else {
         snake.pop(); // Supprimer la dernière partie du corps si pas de nourriture
     }
@@ -54,10 +60,20 @@ function update() {
         head.y < 0 || head.y >= canvas.height ||
         snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y)
     ) {
-        alert("Game Over !");
+        alert(`Game Over ! Votre score: ${score}`);
+        // Réinitialiser le jeu
         snake = [{ x: 200, y: 200 }];
         direction = "RIGHT";
         food = generateFood();
+        score = 0; // Réinitialiser le score
+        updateScoreDisplay(); // Mettre à jour l'affichage
+    }
+}
+
+// Mettre à jour l'affichage du score
+function updateScoreDisplay() {
+    if (scoreElement) {
+        scoreElement.textContent = `Score: ${score}`;
     }
 }
 
@@ -84,6 +100,9 @@ function gameLoop() {
     update();
     draw();
 }
+
+// Initialiser l'affichage du score au démarrage
+updateScoreDisplay();
 
 // Exécuter le jeu toutes les 100ms
 setInterval(gameLoop, 100);
